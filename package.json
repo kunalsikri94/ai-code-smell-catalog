@@ -4,7 +4,7 @@
   "description": "CLI that detects code smells common in AI-generated and vibe-coded code.",
   "type": "module",
   "license": "MIT",
-  "author": "",
+  "author": "Kunal Sikri",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kunalsikri94/ai-code-smell-catalog.git"
@@ -42,6 +42,7 @@
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.typecheck.json",
+    "check": "npm run typecheck && npm test && npm run build && npm run pack:check",
     "prepublishOnly": "npm run test && npm run build",
     "pack:check": "npm pack --dry-run"
   },
