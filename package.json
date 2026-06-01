@@ -1,0 +1,63 @@
+{
+  "name": "ai-code-smell-catalog",
+  "version": "0.1.0",
+  "description": "CLI that detects code smells common in AI-generated and vibe-coded code.",
+  "type": "module",
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kunalsikri94/ai-code-smell-catalog.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kunalsikri94/ai-code-smell-catalog/issues"
+  },
+  "homepage": "https://github.com/kunalsikri94/ai-code-smell-catalog#readme",
+  "keywords": [
+    "ai",
+    "code-smell",
+    "static-analysis",
+    "cli",
+    "typescript",
+    "javascript",
+    "vibe-coding"
+  ],
+  "bin": {
+    "ai-smell": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "schema",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.typecheck.json",
+    "prepublishOnly": "npm run test && npm run build",
+    "pack:check": "npm pack --dry-run"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@typescript-eslint/typescript-estree": "^8.48.0",
+    "commander": "^14.0.2",
+    "fast-glob": "^3.3.3",
+    "jsonc-parser": "^3.3.1",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.14"
+  }
+}
